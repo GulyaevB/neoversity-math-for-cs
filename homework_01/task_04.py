@@ -69,3 +69,28 @@ print(
     "Predictions match:",
     np.isclose(prediction, normal_prediction)
 )
+
+
+
+
+# Trend visualization
+import matplotlib.pyplot as plt
+
+trend_t = np.arange(1, 7)
+trend_y = k * trend_t + b
+
+plt.scatter(t, y, label="Actual CPU load")
+plt.plot(trend_t, trend_y, label="Linear trend")
+
+plt.scatter(
+    6,
+    prediction,
+    label="Prediction"
+)
+
+plt.xlabel("Time (hours)")
+plt.ylabel("CPU load (%)")
+plt.title("CPU Load Trend Prediction")
+plt.legend()
+plt.grid(True)
+plt.show()
