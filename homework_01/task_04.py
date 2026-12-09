@@ -29,3 +29,43 @@ print(f"b = {b:.2f}")
 
 print(f"\nTrend equation: y = {k:.2f}t + {b:.2f}")
 print(f"CPU load at hour 6: {prediction:.2f}%")
+
+
+
+
+# Bonus task: normal equations
+print("\nBonus task: Normal equations")
+
+ATA = A.T @ A
+ATy = A.T @ y
+
+print("\nA.T @ A:")
+print(ATA)
+
+print("\nA.T @ y:")
+print(ATy)
+
+# Solve normal equations
+normal_coefficients = np.linalg.solve(ATA, ATy)
+
+k_normal, b_normal = normal_coefficients
+
+# Calculate prediction
+normal_prediction = k_normal * 6 + b_normal
+
+print("\nNormal equations results:")
+print(f"k = {k_normal:.2f}")
+print(f"b = {b_normal:.2f}")
+print(f"CPU load at hour 6: {normal_prediction:.2f}%")
+
+# Compare both methods
+print("\nVerification:")
+print(
+    "Coefficients match:",
+    np.allclose(coefficients, normal_coefficients)
+)
+
+print(
+    "Predictions match:",
+    np.isclose(prediction, normal_prediction)
+)
